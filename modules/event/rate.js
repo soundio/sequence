@@ -43,7 +43,7 @@ export default class RateEvent extends Event {
     }
 
     toString() {
-        const curve = this.curve === 'step' ? '' : `${ this.curve } `;
+        const curve = this.curve === 'set' ? '' : `${ this.curve } `;
         const dur = this.duration ? ` ${ stringify(this.duration) }` : '';
         return `${ super.toString() } rate ${ curve }${ stringify(this.value) }${ dur }`;
     }

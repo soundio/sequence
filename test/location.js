@@ -145,11 +145,11 @@ Deno.test('location: locationAtBeat() and beatAtLocation() multi-segment round-t
     // 12..16: target from rate 4 toward rate 1 with beatConstant 2
     // 16..20: step at rate 2
     const events = [
-        0,  CURVES.step,        1, 0,
+        0,  CURVES.set,        1, 0,
         4,  CURVES.linear,      2, 0,
         8,  CURVES.exponential, 4, 0,
         12, CURVES.target,      1, 2,
-        16, CURVES.step,        2, 0
+        16, CURVES.set,        2, 0
     ];
 
     almost(locationAtBeat(events, 0), 0, 1e-12);
@@ -166,11 +166,11 @@ Deno.test('location: locationAtBeat() and beatAtLocation() multi-segment round-t
 
 Deno.test('location: locationAtBeat() with cursor matches stateless lookup', () => {
     const events = [
-        0,  CURVES.step,        1, 0,
+        0,  CURVES.set,        1, 0,
         4,  CURVES.linear,      2, 0,
         8,  CURVES.exponential, 4, 0,
         12, CURVES.target,      1, 2,
-        16, CURVES.step,        2, 0
+        16, CURVES.set,        2, 0
     ];
 
     const cursor = {};
@@ -199,7 +199,7 @@ Deno.test('location: locationAtBeat() and beatAtLocation() respect .length on Ty
     // Preallocated buffer with logical length 8 and zeroed trailing slots 8..15
     const events = new EventsBuffer(16);
     events.set([
-        0, CURVES.step,   1, 0,
+        0, CURVES.set,   1, 0,
         4, CURVES.linear, 3, 0
     ]);
     events.length = 8;

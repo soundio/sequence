@@ -124,7 +124,7 @@ Deno.test('parseSequence() specification example', () => {
     is(seq2.events[0].pitch, 'C2');
     is(seq2.events[2].type, 'control');
     is(seq2.events[2].name, 'modulation');
-    is(seq2.events[2].curve, 'step');
+    is(seq2.events[2].curve, 'set');
     is(seq2.events[6].type, 'control');
     is(seq2.events[6].curve, 'target');
     is(seq2.events[6].duration, 4);

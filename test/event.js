@@ -3,12 +3,13 @@ import {
     assert,
     assertEquals as equals,
     assertStrictEquals as is,
-    assertObjectMatch as matches
+    assertObjectMatch as matches,
+    assertThrows as throws
 } from 'jsr:@std/assert@1';
 
 import Event     from '../modules/event.js';
 import Transform from '../modules/transform.js';
-import { packAddress } from '../modules/event/address.js';
+import { packAddress, unpackAddress, unpackParam, unpackCurve } from '../modules/event/address.js';
 
 const CHORD    = Event.TYPES.chord;
 const KEY      = Event.TYPES.key;
@@ -249,7 +250,7 @@ Deno.test('Event.from(note).gain', () => {
 });
 
 Deno.test('Event.from(control)', () => {
-    const e1 = Event.of(0, "control", "gain", "step", 2);
+    const e1 = Event.of(0, "control", "gain", "set", 2);
     equals(Event.from(e1).toJSON(), [0, CONTROL, packAddress(7, 0), 2, 0]);
 
     const e2 = Event.of(0, "control", "gain", "linear", 2);
@@ -267,8 +268,31 @@ Deno.test('Event.from(control)', () => {
     const e7 = Event.of(0, "control", "gain", "cancel");
     equals(Event.from(e7).toJSON(), [0, CONTROL, packAddress(7, 6), 0, 0]);
 });
+
+Deno.test('packAddress() and unpackAddress()', () => {
+    // Control range (1..4079, curve 0..6)
+    const addr = packAddress(7, 1);
+    equals(unpackAddress(addr), { param: 7, curve: 1 });
+    is(unpackParam(addr), 7);
+    is(unpackCurve(addr), 1);
+
+    equals(unpackAddress(packAddress(1, 0)), { param: 1, curve: 0 });
+    equals(unpackAddress(packAddress(4079, 6)), { param: 4079, curve: 6 });
+
+    // Event type range (0x0000..0x000F) and note-id range (0xFF00..0xFFFF)
+    equals(unpackAddress(9), { type: 9 });
+    equals(unpackAddress(0xFF2A), { note: 0x2A });
+
+    // Out-of-range guards on packAddress()
+    throws(() => packAddress(0, 0), RangeError);
+    throws(() => packAddress(4080, 0), RangeError);
+    throws(() => packAddress(-1, 0), RangeError);
+    throws(() => packAddress(7, -1), RangeError);
+    throws(() => packAddress(7, 7), RangeError);
+    throws(() => packAddress(7, 16), RangeError);
+});
 Deno.test('Event.from(rate)', () => {
-    const e1 = Event.of(0, "rate", "step", 2);
+    const e1 = Event.of(0, "rate", "set", 2);
     equals(Event.from(e1).toJSON(), [0, RATE, 0, 2, 0]);
 
     const e2 = Event.of(0, "rate", "linear", 2);

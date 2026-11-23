@@ -125,7 +125,7 @@ export default function serialise(events) {
                     event[2];
 
                 switch (curve) {
-                    case CURVES.step:
+                    case CURVES.set:
                     case CURVES.linear:
                     case CURVES.exponential:
                         view.setFloat32(offset, event[3], true);          // value

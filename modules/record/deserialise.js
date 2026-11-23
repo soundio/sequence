@@ -149,7 +149,7 @@ export default function deserialise(buffer) {
                 offset += 2;
 
                 switch (curve) {
-                    case CURVES.step:
+                    case CURVES.set:
                     case CURVES.linear:
                     case CURVES.exponential:
                         events.push(Event.control(
@@ -206,7 +206,7 @@ export default function deserialise(buffer) {
                 offset += 2;
 
                 switch (curve) {
-                    case CURVES.step:
+                    case CURVES.set:
                     case CURVES.linear:
                     case CURVES.exponential:
                         events.push(Event.rate(

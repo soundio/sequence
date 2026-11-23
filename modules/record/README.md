@@ -29,7 +29,7 @@ For `"control"` events, a 16-bit address encodes param and curve:
 
 - **Param** (12 bits): Param number (index in `PARAMNAMES`)
 - **Curve** (4 bits): Curve type
-  - `0` - `"step"`
+  - `0` - `"set"`
   - `1` - `"linear"`
   - `2` - `"exponential"`
   - `3` - `"target"`
@@ -54,7 +54,7 @@ Events with curve-based automation (`"control"`, `"rate"`) vary by curve type:
 
 | Curve | Bytes | Data |
 |-------|-------|------|
-| step/linear/exponential | 4 | Float32 value |
+| set/linear/exponential | 4 | Float32 value |
 | target | 12 | Float32 value + Float64 timeConstant |
 | curve | 10+ | Float64 duration + Uint16 bytelength + Float32[] array |
 | hold/cancel | 0 | None |

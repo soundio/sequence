@@ -3,7 +3,8 @@ import get        from 'fn/get.js';
 import matches    from 'fn/matches.js';
 import Event      from './event.js';
 import Transform  from './transform.js';
-import { beatAtLocation, locationAtBeatWithCursor, rateAtBeatOfValues } from './location.js';
+import { beatAtLocation, locationAtBeatWithCursor } from './location.js';
+import { isIdentityRates, readRateEvents } from './rates.js';
 //import byPriority from './events/by-priority.js';
 import { CURVES } from './event/curves.js';
 
@@ -22,56 +23,9 @@ function getSequence(sequences, id) {
     return sequences.find(matches({ id }));
 }
 
-function readRateEvents(rates, events) {
-    // Track previous segment state and running rate v0 at b0
-    let [b0, c0, v0, d0] = rates;
-    let n = -1;
-    let event;
-    while (event = events[++n]) {
-        if (!Event.isRate(event)) continue;
-
-        const b1 = event[0];
-        const c1 = event[2];
-        const d1 = event[4] || 0;
-        const v1 = c0 === CURVES.target ?
-            rates[rates.length - 2] :
-            event[3] ;
-
-        // Running rate arriving at b1 from [b0, b1]
-        const v = rateAtBeatOfValues(v0, v1, c0, c1, d0, b1 - b0, b1 - b0);
-
-        // A hold event freezes the running rate as a step event at b1
-        const curve = c1 === CURVES.hold ? CURVES.step : c1;
-        const value = c1 === CURVES.hold ? v : event[3];
-
-        // Overwrite initial/previous event if at the same beat (unless starting a target curve)
-        if (b1 === b0 && curve !== CURVES.target) {
-            rates[rates.length - 3] = curve;
-            rates[rates.length - 2] = value;
-            rates[rates.length - 1] = d1;
-        }
-        else {
-            // If transitioning directly from one target curve to another,
-            // insert the arrival rate as a step so the next target has its
-            // starting rate in rates
-            if (c0 === CURVES.target && curve === CURVES.target) {
-                rates.push(b1, CURVES.step, v, 0);
-            }
-            rates.push(b1, curve, value, d1);
-        }
-
-        b0 = b1;
-        c0 = curve;
-        v0 = curve === CURVES.target ? v : value;
-        d0 = d1;
-    }
-
-    return rates;
-}
-
 function applyTransform(rates, cursor, startBeat, transform, event) {
     // When there are rates to process...
-    if (rates.length > 4 || rates[1] !== CURVES.step || rates[2] !== 1) {
+    if (!isIdentityRates(rates)) {
         // find location after rates transforms
         const location = locationAtBeatWithCursor(rates, event[0], cursor);
         if (event.duration) {
@@ -95,7 +49,7 @@ SequenceIterator(events, sequences, transform, parent = null, trigger = null)
 
 export default class SequenceIterator extends Iterator {
     // Rates are represented as a flat array of 4-number param events
-    #rates = [0, CURVES.step, 1, 0];
+    #rates = [0, CURVES.set, 1, 0];
     // Cursor for lookups along #rates used by locationAtBeat()
     #cursor = {};
     // Cached next transformed event from this sequence's own events array

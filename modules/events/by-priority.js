@@ -1,8 +1,22 @@
+/**
+byPriority(eventA, eventB)
+Returns a sorting order for events.
+**/
+
+
 const priorities = {
     // The higher the priority, the earlier an event is ordered
-    key: 2,
-    meter: 1,
-    default: 0
+    key:      10,
+    meter:    9,
+    sequence: 8,
+//    rate:     7,
+    stop:     6,
+    start:    5,
+//    note:     4,
+//    chord:    3,
+//    control:  2,
+//    text:     1,
+    default:  0
 };
 
 function priority(event) {

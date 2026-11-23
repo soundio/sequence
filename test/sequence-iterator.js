@@ -20,7 +20,7 @@ Deno.test('Sequence for...of iteration with step rate and nested sequences', () 
         events: [
             [0,  "note", "A4", 0.1, 1],
             [10, "sequence", 1, 0, 4],
-            [12, "rate", "step", 2, 0],
+            [12, "rate", "set", 2, 0],
             [20, "sequence", 1, 0, 4, "rate", 2]
         ],
 
@@ -53,7 +53,7 @@ Deno.test('Sequence for...of iteration with step rate and nested sequences', () 
 Deno.test('Sequence iteration with linear, exponential and target rate ramps', () => {
     const sequence = Sequence.from({
         events: [
-            [0, "rate", "step", 1],
+            [0, "rate", "set", 1],
             [0, "note", "C4", 0.5, 4],
             [4, "rate", "linear", 3],
             [4, "note", "E4", 0.5, 4],
@@ -83,7 +83,7 @@ Deno.test('Sequence iteration with linear, exponential and target rate ramps', (
 Deno.test('Sequence iteration with target curve held into linear ramp', () => {
     const sequence = Sequence.from({
         events: [
-            [0, "rate", "step", 1],
+            [0, "rate", "set", 1],
             [0, "rate", "target", 3, 2],
             [2, "rate", "hold"],
             [6, "rate", "linear", 4],
@@ -140,11 +140,11 @@ Deno.test('SequenceIterator caches parent next event across child yields', () =>
 Deno.test('SequenceIterator rate cursor handles long durations and nested sequences across rate ramps', () => {
     const sequence = Sequence.from({
         events: [
-            [0,  "rate", "step", 1],
+            [0,  "rate", "set", 1],
             [0,  "note", "C4", 0.5, 12],
             [0,  "sequence", 1, 0, 8],
             [4,  "rate", "linear", 3],
-            [8,  "rate", "step", 2],
+            [8,  "rate", "set", 2],
             [10, "note", "G4", 0.5, 2]
         ],
         sequences: [{

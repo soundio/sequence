@@ -42,7 +42,7 @@ Deno.test('toString() minimal formatting and round-trip', () => {
     assert(output.includes('# Test Sequence'), 'Includes root header');
     assert(output.includes('0 key C'), 'Includes key');
     assert(output.includes('0 meter 4/4'), 'Includes meter');
-    assert(output.includes('0 rate 1.8'), 'Omits rate step curve');
+    assert(output.includes('0 rate 1.8'), 'Omits rate set curve');
     assert(output.includes('0 sequence 1 piano 4'), 'Includes explicit sequence duration');
     assert(output.includes('0 sequence 2 bass 0'), 'Includes sequence duration');
     assert(output.includes('4 sequence 1 piano 0'), 'Includes sequence duration');
@@ -56,7 +56,7 @@ Deno.test('toString() minimal formatting and round-trip', () => {
     assert(output.includes('#2 Bass'), 'Includes subsequence 2 header');
     assert(output.includes('C2'), 'Includes C2');
     assert(output.includes('G2'), 'Includes G2');
-    assert(output.includes('4 control modulation 0.1'), 'Omits step curve in control event');
+    assert(output.includes('4 control modulation 0.1'), 'Omits set curve in control event');
     assert(output.includes('5 control modulation 0.2'), 'Normalises modulation.set to modulation');
     assert(output.includes('6 control modulation.exponential 0.3'), 'Includes exponential curve');
     assert(output.includes('7 control modulation.linear 0.4'), 'Includes linear curve');

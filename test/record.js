@@ -116,7 +116,7 @@ Deno.test('Round-trip "sequence" events', () => {
 
 Deno.test('Round-trip "control" events', () => {
     assertRoundTrip([
-        [0,   'control', 'gain', 'step', 0.1],
+        [0,   'control', 'gain', 'set', 0.1],
         [0.7, 'control', 'gain', 'exponential', 0.5],
         [1.9, 'control', 'gain', 'target', 0, 3],
         [2.5, 'control', 'gain', 'hold'],
@@ -127,7 +127,7 @@ Deno.test('Round-trip "control" events', () => {
 
 Deno.test('Round-trip "rate" events', () => {
     assertRoundTrip([
-        [0,  'rate', 'step', 120],
+        [0,  'rate', 'set', 120],
         [24, 'rate', 'exponential', 90],
         [30, 'rate', 'hold'],
         [32, 'rate', 'cancel']

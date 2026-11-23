@@ -72,7 +72,7 @@ export const grammar = {
         return Number.isNaN(Number(first)) ?
             // First arg is curve name (e.g. "linear", "exponential")
             Event.rate(beat, first, second, third) :
-            // Default rate event with curve = 0 (step)
+            // Default rate event with curve = 0 (set)
             Event.rate(beat, 0, first) ;
     },
 

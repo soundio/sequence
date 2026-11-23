@@ -276,7 +276,7 @@ function parseTrack(view, trackStart, trackEnd, header, smpteTempoState) {
             channel,
             tick,
             endTick: tick,
-            event: [beat, 'control', paramName, 'step', value]
+            event: [beat, 'control', paramName, 'set', value]
         };
         channelEntries.push(entry);
         return entry;
@@ -410,7 +410,7 @@ function parseTrack(view, trackStart, trackEnd, header, smpteTempoState) {
                 if (usPerBeat > 0) {
                     const rate = 1000000 / usPerBeat;
                     smpteTempoState.rate = rate;
-                    conductorEvents.push([beat, 'rate', 'step', rate]);
+                    conductorEvents.push([beat, 'rate', 'set', rate]);
                 }
             }
             // Time Signature

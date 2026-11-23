@@ -95,7 +95,7 @@ Sequence JSON:
     "name": "Dolphin Dance",
     "events": [
         [0,   "meter", 10, 1],
-        [0,   "rate", "step", 2],
+        [0,   "rate", "set", 2],
         [0,   "chord", "C", "∆", 4],
         [2,   "note", "E5", "mp", 0.5],
         [2.5, "note", "F5", "mf", 0.5],
@@ -329,7 +329,7 @@ representing a rate value and an automation curve to transition to that value.
 [beat, "rate", "target", value, duration]
 ```
 
-`curve` – STRING `"step"`, `"linear"`, `"exponential"`, `"target"`, `"hold"`,
+`curve` – STRING `"set"`, `"linear"`, `"exponential"`, `"target"`, `"hold"`,
 or `"cancel"`<br/>
 Represents the type of ramp to use to transition to the new rate. For
 `"linear"` and `"exponential"`, the previous rate event transitions smoothly to
@@ -347,7 +347,7 @@ Where `curve` is `"target"`, represents the `timeConstant` in beats over which
 the rate asymptotically approaches `value`.
 
 Where there is no `"rate"` event at beat `0`, playback defaults to a rate of
-`1` (`[0, "rate", "step", 1]`), i.e. 1 beat per second (60 bpm).
+`1` (`[0, "rate", "set", 1]`), i.e. 1 beat per second (60 bpm).
 
 
 ---

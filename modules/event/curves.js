@@ -1,7 +1,7 @@
 import mirror from '../object/mirror.js';
 
 export const CURVES = {
-    "step":        0,
+    "set":         0,
     "linear":      1,
     "exponential": 2,
     "target":      3,
@@ -13,7 +13,7 @@ export const CURVES = {
 export const CURVENAMES = mirror(CURVES);
 
 export const CURVEBYTES = {
-    0: 4,    // step        Float32
+    0: 4,    // set         Float32
     1: 4,    // linear      Float32
     2: 4,    // exponential Float32
     3: 12,   // target      Float32, Float64
@@ -39,7 +39,7 @@ Converts a curve name or number to a curve name string.
 **/
 export function toCurveName(value) {
     return typeof value === 'number' ?
-        (CURVENAMES[value] || 'step') :
+        (CURVENAMES[value] || 'set') :
         value;
 }
 
@@ -49,8 +49,8 @@ Converts a curve name or number to a curve number.
 **/
 export function toCurveNumber(name) {
     return typeof name === 'string' ?
-        // CURVES.step is 0, so `||` would wrongly fall through - test for
+        // CURVES.set is 0, so `||` would wrongly fall through - test for
         // presence of the key instead
-        (name in CURVES ? CURVES[name] : CURVES.step) :
+        (name in CURVES ? CURVES[name] : CURVES.set) :
         name;
 }

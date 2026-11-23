@@ -284,7 +284,7 @@ export default function parseMIDIClip(buffer, options = {}) {
                 const index = view.getUint8(offset + 2) & 0x7F;
                 const value = int32ToFloat(view.getUint32(offset + 4, false));
                 const name  = resolveParamName(group, channel, status, index);
-                events.push([beat, 'control', name, 'step', value, 0]);
+                events.push([beat, 'control', name, 'set', value, 0]);
             }
             // RPN (0x2) or NRPN (0x3)
             else if (status === 0x02 || status === 0x03) {
@@ -294,17 +294,17 @@ export default function parseMIDIClip(buffer, options = {}) {
                 const paramAddress = status === 0x02 ? 256 + addr14 : 16640 + addr14;
                 const value = int32ToFloat(view.getUint32(offset + 4, false));
                 const name  = resolveParamName(group, channel, status, paramAddress);
-                events.push([beat, 'control', name, 'step', value, 0]);
+                events.push([beat, 'control', name, 'set', value, 0]);
             }
             // Pitch Bend
             else if (status === 0x0E) {
                 const value = int32ToSignedFloat(view.getUint32(offset + 4, false));
-                events.push([beat, 'control', 'pitch', 'step', value, 0]);
+                events.push([beat, 'control', 'pitch', 'set', value, 0]);
             }
             // Channel Pressure
             else if (status === 0x0D) {
                 const value = int32ToFloat(view.getUint32(offset + 4, false));
-                events.push([beat, 'control', 'expression', 'step', value, 0]);
+                events.push([beat, 'control', 'expression', 'set', value, 0]);
             }
         }
         // --- MT 0x2: MIDI 1.0 Channel Voice Message ---
@@ -340,14 +340,14 @@ export default function parseMIDIClip(buffer, options = {}) {
                 const index = view.getUint8(offset + 2) & 0x7F;
                 const value = int7ToFloat(view.getUint8(offset + 3) & 0x7F);
                 const name  = resolveParamName(group, channel, status, index);
-                events.push([beat, 'control', name, 'step', value, 0]);
+                events.push([beat, 'control', name, 'set', value, 0]);
             }
             // Pitch Bend
             else if (status === 0x0E) {
                 const lsb = view.getUint8(offset + 2) & 0x7F;
                 const msb = view.getUint8(offset + 3) & 0x7F;
                 const value = bytesToSignedFloat(lsb, msb);
-                events.push([beat, 'control', 'pitch', 'step', value, 0]);
+                events.push([beat, 'control', 'pitch', 'set', value, 0]);
             }
         }
         // --- MT 0x5: SysEx8 / Property Exchange ---
@@ -380,7 +380,7 @@ export default function parseMIDIClip(buffer, options = {}) {
                     const tempo10ns = view.getUint32(offset + 4, false);
                     if (tempo10ns > 0) {
                         const rate = 100000000 / tempo10ns; // beats per second
-                        events.push([beat, 'rate', 'step', rate]);
+                        events.push([beat, 'rate', 'set', rate]);
                     }
                 }
                 // Set Time Signature
