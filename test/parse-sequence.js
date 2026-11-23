@@ -59,22 +59,22 @@ Deno.test('parseSequence() specification example', () => {
     is(sequence.events.length, 8);
     is(sequence.sequences.length, 2);
 
-    // Check top-level events
+    // Check top-level events (ordered by priority: rate -> key -> meter -> sequence)
     is(sequence.events[0][0], 0);
-    is(sequence.events[0].type, 'key');
-    is(sequence.events[0].name, 'C');
+    is(sequence.events[0].type, 'rate');
+    is(sequence.events[0].value, Math.fround(1.8));
 
     is(sequence.events[1][0], 0);
-    is(sequence.events[1].type, 'meter');
-    is(sequence.events[1].rsid, 0b1010);
-    is(sequence.events[1].divisor, 1);
-    is(sequence.events[1].beats, 4);
-    is(sequence.events[1].timesig, '4/4');
-    equals(sequence.events[1].divisions, [2, 4]);
+    is(sequence.events[1].type, 'key');
+    is(sequence.events[1].name, 'C');
 
     is(sequence.events[2][0], 0);
-    is(sequence.events[2].type, 'rate');
-    is(sequence.events[2].value, Math.fround(1.8));
+    is(sequence.events[2].type, 'meter');
+    is(sequence.events[2].rsid, 0b1010);
+    is(sequence.events[2].divisor, 1);
+    is(sequence.events[2].beats, 4);
+    is(sequence.events[2].timesig, '4/4');
+    equals(sequence.events[2].divisions, [2, 4]);
 
     is(sequence.events[3][0], 0);
     is(sequence.events[3].type, 'sequence');

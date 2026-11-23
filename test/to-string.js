@@ -75,13 +75,13 @@ Deno.test('toString() minimal formatting and round-trip', () => {
     is(roundTripped.sequences[1].name, original.sequences[1].name);
     is(roundTripped.sequences[1].events.length, original.sequences[1].events.length);
 
-    // Verify event details
-    is(roundTripped.events[0].type, 'key');
-    is(roundTripped.events[0].name, 'C');
-    is(roundTripped.events[1].type, 'meter');
-    is(roundTripped.events[1].timesig, '4/4');
-    is(roundTripped.events[2].type, 'rate');
-    is(roundTripped.events[2].value, original.events[2].value);
+    // Verify event details (ordered by priority: rate -> key -> meter)
+    is(roundTripped.events[0].type, 'rate');
+    is(roundTripped.events[0].value, original.events[0].value);
+    is(roundTripped.events[1].type, 'key');
+    is(roundTripped.events[1].name, 'C');
+    is(roundTripped.events[2].type, 'meter');
+    is(roundTripped.events[2].timesig, '4/4');
 });
 
 
