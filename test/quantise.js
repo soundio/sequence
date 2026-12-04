@@ -8,6 +8,7 @@ import {
 } from 'jsr:@std/assert@1';
 
 import { qsin, quantiseReversedSin as quantise } from '../modules/transform/quantise-sin.js';
+import * as swing from '../modules/transform/swing.js';
 
 Deno.test('qsin()', () => {
     equals(qsin(1, -0.5 * Math.PI), -0.5 * Math.PI);
@@ -76,5 +77,33 @@ Deno.test('quantise()', () => {
     equals(quantise(0.75, 1, 1.5),  1.75);
     equals(quantise(0.75, 1, 1.7),  1.75);
     equals(quantise(0.75, 1, 1.95), 2);
+});
+
+Deno.test('swing.apply() and swing.unapply() round-trip and stay monotonic', () => {
+    // Round-trip apply -> unapply across swing ratios, strengths, and positive/negative beats
+    for (const sw of [0.33, 0.5, 0.6, 0.666667, 0.75]) {
+        for (const st of [0, 0.25, 0.5, 0.75]) {
+            for (const b of [-1.25, -0.5, 0, 0.125, 0.25, 0.5, 0.75, 1.33, 2.6]) {
+                const ev = [b];
+                swing.apply(ev, sw, st);
+                swing.unapply(ev, sw, st);
+                almost(ev[0], b, 1e-6);
+            }
+        }
+    }
+
+    // Arbitrary frame cuts (including contraction gaps and full strength = 1) never return NaN or go backwards
+    for (const sw of [0.5, 0.6, 0.75]) {
+        for (const st of [0.25, 0.5, 1]) {
+            let prev = -Infinity;
+            for (let b = -1; b <= 2.001; b += 0.05) {
+                const ev = [b];
+                swing.unapply(ev, sw, st);
+                assert(Number.isFinite(ev[0]), `non-finite unapply(${ sw }, ${ st }, ${ b })`);
+                assert(ev[0] >= prev - 1e-12, `non-monotonic unapply(${ sw }, ${ st }, ${ b })`);
+                prev = ev[0];
+            }
+        }
+    }
 });
 /**/

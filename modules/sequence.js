@@ -1,4 +1,5 @@
 
+import id      from 'fn/id.js';
 import get     from 'fn/get.js';
 import matches from 'fn/matches.js';
 import { toNoteNumber } from 'midi/note.js';
@@ -7,7 +8,9 @@ import Event   from './event.js';
 import insert  from './events/insert.js';
 
 
-const assign = Object.assign;
+const assign    = Object.assign;
+const define    = Object.defineProperty;
+const $sequence = Symbol('sequence');
 
 
 function generateUnique(values) {
@@ -16,8 +19,10 @@ function generateUnique(values) {
     return value;
 }
 
-export default class Sequence {
-    constructor(events, sequences) {
+export default class Sequence extends id {
+    constructor(events = [], sequences, object) {
+        // Allow Sequence to be used as a mixin via new Sequence(events, sequences, target)
+        super(object);
         this.events = [];
         let n = -1;
         while (events[++n] !== undefined) this.add(Event.from(events[n]));
@@ -181,4 +186,13 @@ export default class Sequence {
     [Symbol.iterator]() {
         return new SequenceIterator(this);
     }
+
+    // Recognise both direct Sequence instances and classes mixing in Sequence.prototype
+    static [Symbol.hasInstance](object) {
+        return object !== null
+            && (typeof object === 'object' || typeof object === 'function')
+            && Boolean(object[$sequence]);
+    }
 }
+
+define(Sequence.prototype, $sequence, { value: true });

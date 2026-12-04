@@ -118,6 +118,7 @@ export const PARAMNAMES = {
     188: 'drive',                // AudioParam: Overdrive / Waveshaper pre-gain
     189: 'distortion',           // AudioParam: Alternate to drive
     190: 'pitch',                // AudioParam / Synth property: Note pitch / base frequency
+    191: 'pressure',             // MIDI Channel Pressure (0xD0) / Aftertouch (0.0 - 1.0)
 
     // ------------------------------------------------------------------------
     // 208 - 239: AudioNode Configuration Properties (Discrete / Non-AudioParam)

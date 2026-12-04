@@ -1,5 +1,5 @@
 
-import { quantiseReversedSin } from './quantise-sin.js';
+import { quantiseReversedSin, unquantiseReversedSin } from './quantise-sin.js';
 
 
 export const name = 'swing';
@@ -10,7 +10,7 @@ export function apply(event, swing, strength) {
 }
 
 export function unapply(event, swing, strength) {
-    event[0] = quantiseReversedSin(swing, 1 / strength, event[0]);
+    event[0] = unquantiseReversedSin(swing, strength, event[0]);
     return event;
 }
 

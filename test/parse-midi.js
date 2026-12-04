@@ -298,7 +298,7 @@ Deno.test('parseMIDI: mapped CCs, unmapped CC skip, pitch bend, channel pressure
             0, 0xA0, 60, 90,
             // Program change 0xC0 -> consumed cleanly (1 data byte)
             0, 0xC0, 12,
-            // Channel pressure 0xD0 -> 'expression'
+            // Channel pressure 0xD0 -> 'pressure'
             ...encodeVLQ(480), 0xD0, 127,
             // Pitch bend 0xE0 max upward (lsb=127, msb=127 -> 16383)
             0, 0xE0, 127, 127,
@@ -327,7 +327,7 @@ Deno.test('parseMIDI: mapped CCs, unmapped CC skip, pitch bend, channel pressure
     equals(controls[2].name, 'sustain');
     almost(controls[2].value, 1, 1e-6);
 
-    equals(controls[3].name, 'expression');
+    equals(controls[3].name, 'pressure');
     equals(controls[3][0], 1);
     almost(controls[3].value, 1, 1e-6);
 

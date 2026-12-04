@@ -35,10 +35,12 @@ and returns the inverse sin of that, giving a 'quantised' version of x.
 
 export function qsin(scale = 1, x = 0) {
     const crossing = round(x / PI);
-    const y = scale * sin(x);
-    return crossing % 2 === 0 ?
-        crossing * PI + asin(y) :
-        crossing * PI - asin(y) ;
+    const d = x - crossing * PI;
+    // Exact zero crossing stays anchored even when inverse scale is Infinity
+    if (d === 0) return crossing * PI;
+    // Clamp scaled sine into [-1, 1] so inverse scales (> 1) map gaps to midpoints
+    const y = Math.max(-1, Math.min(1, scale * sin(d)));
+    return crossing * PI + asin(y);
 }
 
 /**
@@ -50,7 +52,8 @@ the formula `sin(2π * beat^n)`, where n is derived from `swing`.
 
 Examples plotted at https://www.desmos.com/calculator/lgjq6btx2y
 
-Reverse quantisation can be achieved by passing `1/strength`.
+Reverse quantisation uses inverse scale `1 / (1 - strength)`, i.e. strength
+`-strength / (1 - strength)` (or `-Infinity` when `strength === 1`).
 **/
 
 export function quantiseSin(swing, strength, beat) {
@@ -70,8 +73,6 @@ by `strength` 0-1 (where 0 has no effect and 1 is full quantisation), and using
 the formula `1 - sin(2π * (1 - beat)^n)`, where n is derived from `swing`.
 
 Examples plotted at https://www.desmos.com/calculator/lgjq6btx2y
-
-Reverse quantisation can be achieved by passing `1/strength`.
 **/
 
 export function quantiseReversedSin(swing, strength, beat) {
@@ -81,4 +82,16 @@ export function quantiseReversedSin(swing, strength, beat) {
     const scale = 1 - strength;
     const x2    = qsin(scale, x1);
     return b + 1 - pow(x2 / tau, 1 / n);
+}
+
+/**
+unquantiseReversedSin(swing, strength, beat)
+Inverse of `quantiseReversedSin(swing, strength, beat)`, using reciprocal scale
+`1 / (1 - strength)` and clamping gaps to their decision boundaries.
+**/
+
+export function unquantiseReversedSin(swing, strength, beat) {
+    // Map scale (1 - strength) to its reciprocal 1 / (1 - strength)
+    const invStrength = strength < 1 ? -strength / (1 - strength) : -Infinity;
+    return quantiseReversedSin(swing, invStrength, beat);
 }

@@ -454,7 +454,7 @@ function parseTrack(view, trackStart, trackEnd, header, smpteTempoState) {
             if (offset >= trackEnd) break;
             const data1 = view.getUint8(offset++) & 0x7F;
             if (messageType === 0xD0) {
-                pushControl(channel, 'expression', int7ToFloat(data1));
+                pushControl(channel, 'pressure', int7ToFloat(data1));
             }
             continue;
         }

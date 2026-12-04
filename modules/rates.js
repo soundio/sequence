@@ -9,7 +9,7 @@ Returns `true` when `rates` represents a constant unity rate (`1` beat per
 transport beat, step curve, no subsequent rate events).
 **/
 export function isIdentityRates(rates) {
-    return rates.length === 4 && rates[1] === CURVES.step && rates[2] === 1;
+    return rates.length === 4 && rates[1] === CURVES.set && rates[2] === 1;
 }
 
 /**
@@ -19,7 +19,7 @@ Returns `rates` to a single identity rate of rate `1`.
 
 export function resetRates(rates) {
     rates[0] = 0;
-    rates[1] = CURVES.step;
+    rates[1] = CURVES.set;
     rates[2] = 1;
     rates[3] = 0;
     rates.length = 4;
@@ -50,7 +50,7 @@ export function readRateEvents(rates, events) {
         const v = rateAtBeatOfValues(v0, v1, c0, c1, d0, b1 - b0, b1 - b0);
 
         // A hold event freezes the running rate as a step event at b1
-        const curve = c1 === CURVES.hold ? CURVES.step : c1;
+        const curve = c1 === CURVES.hold ? CURVES.set : c1;
         const value = c1 === CURVES.hold ? v : event[3];
 
         // Overwrite initial/previous event if at the same beat (unless starting a target curve)
@@ -64,7 +64,7 @@ export function readRateEvents(rates, events) {
             // insert the arrival rate as a step so the next target has its
             // starting rate in rates
             if (c0 === CURVES.target && curve === CURVES.target) {
-                rates.push(b1, CURVES.step, v, 0);
+                rates.push(b1, CURVES.set, v, 0);
             }
             rates.push(b1, curve, value, d1);
         }
